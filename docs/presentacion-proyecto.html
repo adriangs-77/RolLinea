@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rol en línea · Presentación del proyecto</title>
+  <style>
+    :root { --ink:#3c2a18; --muted:#786449; --purple:#79552e; --purple-pale:#f0e1bd; --mint:#526d40; --mint-pale:#e4ead6; --gold:#b4863e; --line:#d8c49a; --paper:#fbf2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px 0; color:var(--ink); background:#e1d4b7; font:10pt/1.48 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .page { width:210mm; height:297mm; margin:0 auto 18px; padding:17mm 18mm 14mm; position:relative; display:flex; flex-direction:column; overflow:hidden; background:var(--paper); box-shadow:0 7px 30px rgba(34,29,55,.13); }
+    .topline { display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--line); color:#81808f; font-size:7.5pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .brand { display:inline-flex; align-items:center; gap:7px; color:var(--ink); font-weight:800; letter-spacing:-.02em; text-transform:none; }
+    .mark { width:22px; height:22px; display:grid; place-items:center; border-radius:7px; color:#332449; background:linear-gradient(145deg,#e6c978,#94632d); font-size:10pt; }
+    .page-content { flex:1; }
+    .hero { padding:22px 23px 21px; margin:17px 0 15px; overflow:hidden; position:relative; border-radius:14px; color:white; background:linear-gradient(112deg,#302014,#674825 63%,#405739); }
+    .hero:after { content:"✦"; position:absolute; top:-38px; right:18px; color:rgba(255,255,255,.09); font-size:145pt; line-height:1; }
+    .hero-kicker { position:relative; z-index:1; color:#ead08b; font-size:7.5pt; font-weight:700; letter-spacing:.16em; }
+    h1 { position:relative; z-index:1; margin:8px 0 4px; color:white; font-size:30pt; line-height:1.06; letter-spacing:-.055em; }
+    .hero-subtitle { max-width:520px; position:relative; z-index:1; margin:0; color:#ead9b7; font-size:11pt; line-height:1.4; }
+    .hero-chip { display:inline-block; position:relative; z-index:1; margin-top:13px; padding:5px 8px; border:1px solid rgba(255,255,255,.24); border-radius:99px; color:#f7edcc; font-size:7.5pt; }
+    .lead { margin:12px 0 15px; color:#4f4d5e; font-size:10.5pt; line-height:1.55; }
+    .section { margin:13px 0 0; }
+    .section-head { display:flex; align-items:center; gap:8px; margin:0 0 6px; }
+    .number { width:21px; height:21px; display:grid; flex:0 0 auto; place-items:center; border-radius:7px; color:#634da8; background:var(--purple-pale); font-size:8pt; font-weight:800; }
+    h2 { margin:0; color:var(--ink); font-size:14pt; line-height:1.2; letter-spacing:-.025em; }
+    h3 { margin:0; color:var(--ink); font-size:10pt; }
+    p { margin:5px 0 0; }
+    .body-copy { color:#555363; font-size:9.1pt; line-height:1.5; }
+    .callout { margin-top:12px; padding:11px 13px; border:1px solid #ddcc9f; border-radius:9px; background:#f4e9cb; }
+    .callout strong { color:#684a27; }
+    .callout p { color:#6f5a39; font-size:8.8pt; }
+    .page-footer { margin-top:auto; padding-top:8px; display:flex; justify-content:space-between; border-top:1px solid var(--line); color:#92909d; font-size:7.5pt; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:9px; }
+    .feature-box { padding:12px 13px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+    .feature-box.must { border-color:#d6ecdf; background:linear-gradient(180deg,#f3faf6,#fff 38%); }
+    .feature-box.optional { border-color:#e5def4; background:linear-gradient(180deg,#f8f5fd,#fff 38%); }
+    .feature-box h3 { display:flex; align-items:center; gap:7px; margin-bottom:7px; font-size:10.5pt; }
+    .feature-box h3 span { width:18px; height:18px; display:grid; place-items:center; border-radius:6px; color:#236b53; background:#dff2e8; font-size:8pt; }
+    .feature-box.optional h3 span { color:#624ba4; background:#eae3fa; }
+    ul { margin:6px 0 0; padding-left:15px; color:#565464; font-size:8.5pt; line-height:1.42; }
+    li { margin:0 0 6px; padding-left:1px; }
+    li strong { color:#373545; }
+    .scope-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+    .scope-note { padding:10px 11px; border-radius:9px; background:#f6f5f8; color:#62606e; font-size:8.2pt; }
+    .scope-note strong { display:block; margin-bottom:3px; color:#383645; }
+    .tech-table, .comparison-table { width:100%; border-collapse:collapse; margin-top:8px; font-size:8.1pt; }
+    .tech-table th, .tech-table td, .comparison-table th, .comparison-table td { padding:7px 8px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+    .tech-table th, .comparison-table th { color:#4a4165; background:#f3f0fa; font-size:7.5pt; }
+    .tech-table td, .comparison-table td { color:#565464; }
+    .tech-table td:first-child { width:25%; color:#383645; font-weight:700; }
+    .comparison-table td:first-child { width:21%; color:#383645; font-weight:700; }
+    .comparison-table td:last-child { background:#fbfafc; }
+    .tag { display:inline-block; padding:2px 6px; border-radius:99px; color:#286b54; background:#e7f4ed; font-size:7pt; font-weight:700; white-space:nowrap; }
+    .small-note { color:#777584; font-size:8pt; line-height:1.45; }
+    .success-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+    .success-item { min-height:55px; padding:9px; border-radius:8px; background:#f5f3f9; }
+    .success-item strong { display:block; color:#403b56; font-size:8.5pt; }
+    .success-item span { display:block; margin-top:3px; color:#747282; font-size:7.3pt; line-height:1.35; }
+    .footnote { margin-top:7px; color:#87714e; font-size:7.5pt; line-height:1.4; }
+    h1, h2, h3 { font-family:Georgia, 'Palatino Linotype', serif; }
+    .topline { color:#806b49; }
+    .mark { color:#f6e8c8; }
+    .lead, .body-copy { color:#5e4b30; }
+    .number { color:#694b25; }
+    .feature-box { background:var(--paper); }
+    .feature-box.must { border-color:#cbd6b6; background:linear-gradient(180deg,#edf2df,var(--paper) 42%); }
+    .feature-box.optional { border-color:#dbc79d; background:linear-gradient(180deg,#f5ebd0,var(--paper) 42%); }
+    .feature-box h3 span { color:#476137; background:#e1e9d2; }
+    .feature-box.optional h3 span { color:#725126; background:#efe1bb; }
+    ul { color:#5d4c32; }
+    li strong, .scope-note strong { color:#3e2b18; }
+    .scope-note { background:#f1e6c9; color:#675338; }
+    .tech-table th, .comparison-table th { color:#624923; background:#eee0b9; }
+    .tech-table td, .comparison-table td { color:#5d4b30; }
+    .tech-table td:first-child, .comparison-table td:first-child { color:#3c2a18; }
+    .comparison-table td:last-child { background:#f7edD3; }
+    .tag { color:#4d653b; background:#e4ead6; }
+    .small-note, .success-item span { color:#796447; }
+    .success-item { background:#f0e5c7; }
+    .success-item strong { color:#49351e; }
+    @media (max-width: 800px) {
+      body { padding:0; background:#fff; }
+      .page { width:100%; height:auto; min-height:100vh; margin:0; padding:25px 22px; box-shadow:none; overflow:visible; }
+    }
+    @page { size:A4; margin:0; }
+    @media print {
+      html, body { width:210mm; margin:0; padding:0; background:#fff; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .page { width:210mm; height:297mm; min-height:297mm; margin:0; padding:17mm 18mm 14mm; box-shadow:none; page-break-after:always; break-after:page; }
+      .page:last-child { page-break-after:auto; break-after:auto; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <div class="topline"><span class="brand"><span class="mark">R</span>RolLinea</span><span>Proyecto de fin de curso · Presentación</span></div>
+    <div class="page-content">
+      <section class="hero">
+        <span class="hero-kicker">DISEÑO DE PROYECTO · 2026</span>
+        <h1>Rol en línea</h1>
+        <p class="hero-subtitle">Una mesa sencilla para jugar con amigos, aunque no compartamos espacio.</p>
+        <span class="hero-chip">Propuesta de producto mínimo viable</span>
+      </section>
+      <p class="lead">RolLinea es una aplicación para organizar y jugar partidas de rol de mesa por internet. Reúne en un mismo espacio lo imprescindible para que un grupo cree una campaña, prepare sus personajes y continúe una historia a distancia, sin tener que coordinar varias herramientas distintas.</p>
+
+      <section class="section">
+        <div class="section-head"><span class="number">1</span><h2>Temática y contexto</h2></div>
+        <p class="body-copy">El proyecto pertenece al ámbito del ocio digital y el juego social. Parte de la experiencia clásica del rol de mesa: una persona narra una situación, los jugadores deciden qué hacen sus personajes y las reglas —con tiradas de dados— ayudan a resolver el resultado. RolLinea traslada esa dinámica a una mesa online ligera: campañas, personajes, conversación y notas de sesión se consultan desde una interfaz común. El primer ejemplo visual utiliza una aventura de fantasía y un dado de veinte caras, pero el producto no depende de una ambientación concreta.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><span class="number">2</span><h2>Problema o necesidad</h2></div>
+        <p class="body-copy">A muchos grupos les cuesta coincidir en persona por vivir en lugares distintos, tener horarios diferentes o no disponer de un espacio común. Pueden jugar a distancia, pero a menudo terminan repartiendo la experiencia entre videollamadas, chats, documentos y tiradas de dados en páginas separadas. Ese cambio constante de herramienta interrumpe la narración y hace más difícil recordar personajes, pistas y acuerdos. La necesidad que abordamos es concreta: ofrecer un lugar sencillo donde amigos puedan organizar una partida y mantener juntos el hilo de la aventura. El MVP no pretende sustituir una plataforma avanzada de mapas tácticos ni enseñar todas las reglas de rol.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><span class="number">3</span><h2>Público objetivo</h2></div>
+        <p class="body-copy">El público principal son aficionados al rol de mesa que quieren seguir jugando con sus amigos aunque no puedan reunirse físicamente. Incluye tanto a grupos habituales que buscan una herramienta simple como a personas que empiezan y necesitan una entrada clara, sin configurar un sistema complejo. La aplicación está pensada para grupos pequeños —aproximadamente de 3 a 6 participantes— con una persona narradora y varios jugadores. La primera versión prioriza el uso en ordenador o tableta durante la sesión y permite revisar campañas y fichas desde el móvil.</p>
+      </section>
+
+      <aside class="callout"><h3>Propuesta de valor</h3><p><strong>Crear una mesa, invitar al grupo y empezar a narrar</strong> con pocas decisiones iniciales. El foco está en la continuidad de la historia y en que la herramienta no sea un obstáculo para jugar.</p></aside>
+    </div>
+    <footer class="page-footer"><span>RolLinea · alcance inicial y experiencia de usuario</span><span>01 / 03</span></footer>
+  </article>
+
+  <article class="page">
+    <div class="topline"><span class="brand"><span class="mark">R</span>RolLinea</span><span>Alcance funcional · MVP</span></div>
+    <div class="page-content">
+      <section class="section" style="margin-top:17px">
+        <div class="section-head"><span class="number">4</span><h2>Funcionalidades previstas</h2></div>
+        <p class="body-copy">Se separa lo necesario para comprobar la idea de las mejoras que pueden esperar. La primera entrega debe permitir completar una partida básica de principio a fin; se evitarán funciones que añadan mucho trabajo sin validar antes el flujo principal.</p>
+      </section>
+      <div class="two-col">
+        <section class="feature-box must">
+          <h3><span>✓</span>Imprescindibles · primera versión</h3>
+          <ul>
+            <li><strong>Registro e inicio de sesión</strong> con perfil básico y acceso a las campañas propias.</li>
+            <li><strong>Crear una campaña</strong> con nombre, resumen, sistema sencillo y visibilidad; generar una invitación para el grupo.</li>
+            <li><strong>Unirse a una mesa</strong> mediante código y consultar el detalle, el grupo y la próxima sesión.</li>
+            <li><strong>Ficha de personaje básica:</strong> identidad, clase o rol, atributos principales y puntos de vida; se puede consultar y editar.</li>
+            <li><strong>Sala de partida</strong> con participantes, chat de texto, tirada d20 y cuatro mapas predefinidos en cuadrícula —ruinas, bosque, cripta y taberna—. Cada movimiento va a una casilla contigua en horizontal o vertical y cuesta 1 punto; no se permiten diagonales. La maqueta usa 5 puntos por turno como valor de ejemplo ajustable.</li>
+            <li><strong>Diario de campaña</strong> con notas y objetivos comunes para recordar lo sucedido entre sesiones.</li>
+            <li><strong>Interfaz adaptable</strong> a ordenador, tableta y móvil; navegación en español y controles comprensibles.</li>
+          </ul>
+        </section>
+        <section class="feature-box optional">
+          <h3><span>＋</span>Opcionales · si hay tiempo</h3>
+          <ul>
+            <li><strong>Audio o vídeo</strong> integrados para conversar sin salir de la aplicación.</li>
+            <li><strong>Herramientas avanzadas de mapa:</strong> editor propio, terrenos con efectos, obstáculos configurables y más opciones de preparación.</li>
+            <li><strong>Más sistemas de reglas</strong>, dados configurables y plantillas de personajes.</li>
+            <li><strong>Calendario y recordatorios</strong> para proponer horarios y avisar de las sesiones.</li>
+            <li><strong>Notificaciones en tiempo real</strong> y personalización de preferencias por campaña.</li>
+            <li><strong>Herramientas de moderación</strong>, informes y controles adicionales para campañas públicas.</li>
+          </ul>
+        </section>
+      </div>
+      <div class="scope-row">
+        <div class="scope-note"><strong>Fuera del MVP</strong>No se construirán aplicaciones nativas separadas, una tienda de contenido, un editor de mapas, terrenos con efectos ni un motor de reglas complejo. El mapa cuadriculado y el movimiento ortogonal simple sí forman parte de la primera entrega.</div>
+        <div class="scope-note"><strong>Flujo principal</strong>Bienvenida → acceso → inicio → crear o encontrar campaña → detalle → sala de espera → mesa cuadriculada → mover personaje → consultar ficha o diario. El mock-up también incluye registro, perfil y ajustes.</div>
+      </div>
+
+      <section class="section" style="margin-top:17px">
+        <div class="section-head"><span class="number">5</span><h2>Plataforma y tecnologías previstas</h2></div>
+        <p class="body-copy">Se empezará por una aplicación web adaptable, instalable como PWA si el alcance lo permite. Así se podrá usar desde Android e iOS en el navegador, además de ordenador, sin mantener tres aplicaciones distintas. El prototipo entregado es una maqueta local en HTML, CSS y JavaScript: los formularios, la tirada y el chat son simulados y no guardan datos en un servidor.</p>
+        <table class="tech-table" aria-label="Tecnologías previstas">
+          <thead><tr><th>Capa</th><th>Propuesta</th><th>Uso y límite de alcance</th></tr></thead>
+          <tbody>
+            <tr><td>Interfaz</td><td>React + TypeScript; estilos CSS</td><td>Pantallas reutilizables y experiencia adaptable en español.</td></tr>
+            <tr><td>Servidor</td><td>Node.js + Express</td><td>API para cuentas, campañas, personajes y notas.</td></tr>
+            <tr><td>Tiempo real</td><td>WebSocket / Socket.IO</td><td>Chat y resultados de dados en la sala, si se valida el flujo.</td></tr>
+            <tr><td>Datos</td><td>PostgreSQL</td><td>Usuarios, grupos, campañas, fichas y mensajes; contraseñas protegidas y permisos por campaña.</td></tr>
+            <tr><td>Despliegue</td><td>Servicio cloud con HTTPS</td><td>Entorno de pruebas, copias de seguridad y configuración sencilla; elegir proveedor según recursos del curso.</td></tr>
+          </tbody>
+        </table>
+        <p class="footnote"><strong>APIs externas:</strong> no se necesita ninguna en el MVP. Audio/vídeo, mapas avanzados o notificaciones se evaluarían como ampliaciones, con una revisión específica de privacidad, coste y mantenimiento.</p>
+      </section>
+    </div>
+    <footer class="page-footer"><span>RolLinea · funcionalidades y decisiones técnicas</span><span>02 / 03</span></footer>
+  </article>
+
+  <article class="page">
+    <div class="topline"><span class="brand"><span class="mark">R</span>RolLinea</span><span>Referentes · diferenciación · validación</span></div>
+    <div class="page-content">
+      <section class="section" style="margin-top:17px">
+        <div class="section-head"><span class="number">6</span><h2>Aplicaciones similares</h2></div>
+        <p class="body-copy">Tomamos como referencia productos existentes de juego online y de gestión de personajes. No buscamos competir con todas sus posibilidades: sirven para concretar qué parte de la experiencia queremos simplificar.</p>
+        <table class="comparison-table" aria-label="Comparación con aplicaciones similares">
+          <thead><tr><th>Aplicación</th><th>Enfoque conocido</th><th>Qué hará RolLinea de forma distinta</th></tr></thead>
+          <tbody>
+            <tr><td>Roll20</td><td>Plataforma de mesa virtual con herramientas para partidas online, mapas y recursos de juego.</td><td>Reducir opciones en la primera versión y guiar al grupo por una secuencia corta: campaña, invitación, sala, chat, d20 y diario. Sin mapa táctico avanzado en el MVP.</td></tr>
+            <tr><td>Owlbear Rodeo</td><td>Herramienta ligera de mesa virtual, centrada en compartir mapas y mover fichas.</td><td>Dar más espacio a la organización de campaña, la ficha sencilla y las notas narrativas; la mesa usa un mapa de referencia cuadriculado, sin exigir un editor táctico propio.</td></tr>
+            <tr><td>D&amp;D Beyond</td><td>Herramientas de personajes y referencia vinculadas al juego Dungeons &amp; Dragons.</td><td>Proponer una estructura básica y adaptable a partidas propias o reglas ligeras, sin incluir libros ni contenido de reglas con licencia.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:11px"><h3>Diferenciación de RolLinea</h3><p>Un <strong>punto de encuentro en español, sencillo y orientado a grupos pequeños</strong>: la campaña, una ficha legible, chat de texto, dado d20 y diario comparten el mismo flujo. Se prioriza empezar rápido y retomar la historia; las funciones complejas solo se añaden si las pruebas con usuarios las justifican.</p></div>
+      </section>
+
+      <section class="section" style="margin-top:17px">
+        <div class="section-head"><span class="number">↗</span><h2>Plan de validación y control del alcance</h2></div>
+        <p class="body-copy">Antes de implementar funciones opcionales, se probará el prototipo con un grupo pequeño. La prueba consiste en crear una campaña, compartir un código, abrir una sala, enviar un mensaje, hacer una tirada y localizar la ficha o una nota anterior. Se observará si el grupo puede completar el recorrido sin ayuda y si entiende qué ocurre en cada pantalla.</p>
+        <div class="success-grid">
+          <div class="success-item"><strong>Arrancar en 5 minutos</strong><span>Una persona crea la mesa y otra se une con el código.</span></div>
+          <div class="success-item"><strong>Moverse por el mapa</strong><span>El jugador avanza una casilla ortogonal y consume exactamente 1 punto.</span></div>
+          <div class="success-item"><strong>Retomar la historia</strong><span>La ficha y el diario se encuentran sin salir del flujo.</span></div>
+        </div>
+        <p class="footnote">Riesgos principales: coordinar cambios simultáneos en la sala, proteger cuentas y mantener el alcance del proyecto. Para el primer MVP se trabajará con un único flujo de sesión, grupos pequeños y reglas sencillas; las pruebas decidirán qué se amplía.</p>
+      </section>
+
+      <aside class="callout" style="margin-top:18px"><h3>Entregable de diseño</h3><p>El prototipo navegable adjunto incluye <strong>15 pantallas diferentes</strong>, anotación individual, mapa de navegación y un selector con cuatro mapas cuadriculados y movimiento ortogonal de 1 punto por casilla. Sirve para revisar el alcance antes de desarrollar el producto real; los datos y las interacciones son de demostración.</p></aside>
+    </div>
+    <footer class="page-footer"><span>RolLinea · propuesta inicial sujeta a validación</span><span>03 / 03</span></footer>
+  </article>
+</body>
+</html>

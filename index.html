@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="Prototipo navegable y presentación del proyecto RolLinea, un juego de rol de mesa online sencillo.">
+  <title>RolLinea · prototipo navegable</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-tavern.css">
+</head>
+<body>
+  <header class="prototype-header">
+    <a class="project-brand" href="#bienvenida" aria-label="RolLinea, ir a bienvenida" data-go="welcome">
+      <span class="brand-die" aria-hidden="true"><span>R</span></span>
+      <span class="brand-word">RolLinea</span>
+      <span class="prototype-badge">PROTOTIPO</span>
+    </a>
+    <div class="header-context">
+      <span class="context-dot" aria-hidden="true"></span>
+      Diseño inicial <span class="context-divider">/</span> juego de rol online
+    </div>
+    <div class="header-actions">
+      <span class="screen-total"><strong>15</strong> pantallas</span>
+      <a class="document-link" href="docs/presentacion-proyecto.html" target="_blank" rel="noopener">Presentación <span aria-hidden="true">↗</span></a>
+      <button class="map-toggle" id="mapToggle" type="button" aria-pressed="false">Ver mapa <span aria-hidden="true">⌘</span></button>
+    </div>
+  </header>
+
+  <div class="showcase-layout">
+    <aside class="screen-index" aria-label="Índice de pantallas del prototipo">
+      <div class="index-intro">
+        <p class="eyebrow">RECORRIDO INTERACTIVO</p>
+        <h1>Explora las pantallas</h1>
+        <p>Selecciona una pantalla o sigue el flujo pulsando los botones del mock-up.</p>
+      </div>
+      <nav id="screenNav" class="screen-nav" aria-label="Pantallas">
+        <!-- La lista se genera desde app.js para mantener el índice y el mapa sincronizados. -->
+      </nav>
+      <div class="index-footer">
+        <span class="footer-spark" aria-hidden="true">✦</span>
+        <span>Un prototipo de diseño.<br><strong>Los datos son de ejemplo.</strong></span>
+      </div>
+    </aside>
+
+    <main class="showcase-main">
+      <section id="prototypePanel" class="prototype-panel" aria-label="Vista previa del prototipo">
+        <div class="browser-chrome" aria-hidden="true">
+          <div class="chrome-dots"><i></i><i></i><i></i></div>
+          <div class="chrome-address"><span class="lock-icon">⌑</span> app.rolinea.local <span class="chrome-path" id="chromePath">/bienvenida</span></div>
+          <span class="chrome-more">•••</span>
+        </div>
+        <div id="screenRoot" class="screen-root" aria-live="polite"></div>
+        <footer class="screen-caption">
+          <div class="caption-number" id="captionNumber">01</div>
+          <div class="caption-copy">
+            <div class="caption-kicker" id="captionKicker">ACCESO</div>
+            <h2 id="captionTitle">Bienvenida</h2>
+            <p id="captionNote"></p>
+          </div>
+          <div class="caption-controls">
+            <button id="prevScreen" type="button" aria-label="Pantalla anterior">← <span>Anterior</span></button>
+            <button id="nextScreen" type="button" aria-label="Pantalla siguiente"><span>Siguiente</span> →</button>
+          </div>
+        </footer>
+      </section>
+
+      <section id="mapPanel" class="map-panel" hidden aria-label="Mapa de navegación">
+        <div class="map-heading">
+          <div>
+            <p class="eyebrow">ARQUITECTURA DE INFORMACIÓN</p>
+            <h1>Mapa de navegación</h1>
+            <p>Las flechas muestran el recorrido principal, las rutas alternativas y los retornos. Pulsa cualquier nodo para abrir esa pantalla.</p>
+          </div>
+          <button id="backToScreens" class="map-back" type="button">← Volver a las pantallas</button>
+        </div>
+        <div class="map-legend" aria-label="Leyenda del mapa">
+          <span><i class="legend-line main-line"></i> Flujo principal</span>
+          <span><i class="legend-line branch-line"></i> Alternativas y retornos</span>
+          <span><i class="legend-dot"></i> Perfil accesible desde el avatar</span>
+        </div>
+        <div class="map-canvas-wrap">
+          <svg id="navigationMap" class="navigation-map" viewBox="0 0 1320 500" role="group" aria-label="Diagrama interactivo de las quince pantallas de RolLinea"></svg>
+        </div>
+        <div class="map-route-cards">
+          <article class="route-card primary-route">
+            <span class="route-label">RUTA PRINCIPAL</span>
+            <p>Bienvenida → Iniciar sesión → Inicio → Nueva campaña → Detalle → Sala de espera → Mesa de juego</p>
+          </article>
+          <article class="route-card">
+            <span class="route-label">RUTAS ALTERNATIVAS</span>
+            <p>Registro, descubrir partidas o unirse con código llevan a una campaña. Desde la mesa se accede a la ficha y al diario.</p>
+          </article>
+          <article class="route-card">
+            <span class="route-label">CUENTA Y NAVEGACIÓN</span>
+            <p>El avatar abre Perfil desde las pantallas con sesión iniciada; desde Perfil se llega a Ajustes y se puede volver.</p>
+          </article>
+        </div>
+        <p class="map-note"><strong>Alcance del mock-up:</strong> los formularios, la tirada y el chat simulan interacciones en el navegador; todavía no hay cuentas, servidor ni persistencia real.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
